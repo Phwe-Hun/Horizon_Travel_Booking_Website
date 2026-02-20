@@ -1,2 +1,63 @@
-# travel_booking_website
-Web-based travel booking system with flight search, booking, and admin management, built using Python, Flask, and MySQL.
+# Horizon Travel Booking Website
+
+A full-stack web application for travel bookings, developed as part of coursework.  
+This project allows users to register, search for flights, make bookings, and view booking history. Admin users can manage journeys, fares, and users.
+
+---
+
+## Features
+
+### User Functionality
+- Register and log in
+- Search for available flights by date, destination, and class
+- Book flights and view booking history
+- Form validation and error handling
+
+### Admin Functionality
+- Manage users, bookings, and fares
+- Update journey details
+- Generate reports and monitor bookings
+
+---
+
+## Technologies Used
+- **Backend:** Python, Flask  
+- **Frontend:** HTML, CSS  
+- **Database:** MySQL  
+- **Version Control:** Git  
+
+---
+
+## Project Structure
+Horizon_Travel_Booking_Website/
+├── app.py               # Main Flask application
+├── db_config.py         # Database connection settings
+├── templates/           # HTML templates
+├── static/              # CSS, images, assets
+├── horizon_travel.sql   # Database schema & sample data
+├── erd_diagram.png      # Database ERD diagram
+└── README.md            # Project overview
+
+
+
+---
+
+## Setup & Running
+
+1. **Import the database:**  
+   Import `horizon_travel.sql` into your MySQL server.
+
+2. **Activate virtual environment (optional but recommended):**  
+```bash
+# Windows PowerShell
+.\venv\Scripts\Activate.ps1
+
+# Windows CMD
+venv\Scripts\activate.bat
+
+# Linux/macOS
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+python app.py
