@@ -30,13 +30,13 @@ This project allows users to register, search for flights, make bookings, and vi
 
 ## Project Structure
 Horizon_Travel_Booking_Website/
-├── app.py               # Main Flask application
-├── db_config.py         # Database connection settings
-├── templates/           # HTML templates
-├── static/              # CSS, images, assets
-├── horizon_travel.sql   # Database schema & sample data
-├── erd_diagram.png      # Database ERD diagram
-└── README.md            # Project overview
+├── app.py # Main Flask application
+├── db_config.py # Database connection settings
+├── templates/ # HTML templates
+├── static/ # CSS, images, assets
+├── horizon_travel.sql # Database schema & sample data
+├── erd_diagram.png # Database ERD diagram
+└── README.md # Project overview
 
 
 
@@ -61,3 +61,12 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 python app.py
+
+
+## Learning Outcomes / Skills Gained
+
+- Full-stack web development with Python and Flask
+- Database integration with MySQL
+- HTML/CSS templating and static asset management
+- Debugging, problem-solving, and project organization
+- Understanding of web app flow: user/admin functionality, booking process, and data handling
