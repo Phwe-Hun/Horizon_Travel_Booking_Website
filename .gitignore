@@ -7,3 +7,10 @@ __pycache__/
 
 # IDE folders
 .vscode/
+
+# Video/demo files
+*.mkv
+
+# OS files
+.DS_Store
+Thumbs.db
