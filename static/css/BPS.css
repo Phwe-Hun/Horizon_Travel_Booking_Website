@@ -1,0 +1,183 @@
+/* StudentName=Nang Phwe Hleng Hun */
+/* StudentID=24043841 */
+
+
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-image: url("../images/t333.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #e6f7ff;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden; /* This prevents scrolling */
+  display: flex;
+  justify-content: center;
+  align-items: center; /* This centers it vertically */
+}
+
+.ticket {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  padding: 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px; /* Narrower form width */
+  margin-top: 0px;
+  display: flex;
+  justify-content: center;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.glass-wrapper {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 20px 20px; /* Padding top-bottom 30px, side padding 20px */
+  border-radius: 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box; /* Ensures padding doesn't overflow width */
+}
+
+.flight-details {
+  text-align: center; /* Center the flight details */
+  margin: 2px 0; /* Space around the flight details */
+}
+
+.form-group {
+  width: 100%; /* keep it full width inside the padded parent */
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #444;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.inline-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inline-group label {
+  margin-bottom: 0; /* remove default spacing */
+  white-space: nowrap; /* keep label on one line */
+  width: 110px; /* adjust this as needed */
+}
+
+.inline-group input[type="text"],
+.inline-group input[type="email"] {
+  flex: 1; /* takes up the rest of the row */
+}
+
+.pay-btn {
+  margin-top: 20px;
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  text-align: center;
+  width: 100%;
+}
+
+.pay-btn:hover {
+  background-color: #0056b3;
+}
+
+.flight-details-title {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.flight-details-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.flight-label {
+  flex: 1;
+  text-align: right;
+  font-weight: 600;
+  color: #333;
+}
+
+.flight-colon {
+  width: 10px;
+  text-align: center;
+  font-weight: bold;
+  color: #444;
+}
+
+.flight-value {
+  flex: 1;
+  text-align: left;
+  color: #444;
+}
+
+
+
+
+
+.home-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 16px;
+  background-color: #f1f1f1;
+  color: #333;
+  text-decoration: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  text-align: center;
+}
+
+.home-link:hover {
+  background-color: #e0e0e0;
+  color: #000;
+}

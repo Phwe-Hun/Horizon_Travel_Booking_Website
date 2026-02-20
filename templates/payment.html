@@ -1,0 +1,58 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/BPS.css') }}">
+</head>
+<body>
+    <div class="ticket">
+        <div class="glass-wrapper">
+
+            <h2 class="flight-details-title">Confirm Your Payment</h2>
+
+            <h1 class="flight-details-title">{{ from_city }} ➜ {{ to_city }}</h1>
+            <div class="flight-details-row">
+                <span class="flight-label">Departure</span>
+                <span class="flight-colon">:</span>
+                <span class="flight-value">{{ departure }}</span>
+            </div>
+            <div class="flight-details-row">
+                <span class="flight-label">Arrival</span>
+                <span class="flight-colon">:</span>
+                <span class="flight-value">{{ arrival }}</span>
+            </div>
+            <div class="flight-details-row">
+                <span class="flight-label">Fare</span>
+                <span class="flight-colon">:</span>
+                <span class="flight-value">{{ fare }}</span>
+            </div>
+
+            <form action="{{ url_for('confirmation') }}" method="POST">
+                <input type="hidden" name="booking_id" value="{{ booking_id }}">
+                <input type="hidden" name="name" value="{{ name }}">
+                <input type="hidden" name="email" value="{{ email }}">
+                <input type="hidden" name="from_city" value="{{ from_city }}">
+                <input type="hidden" name="to_city" value="{{ to_city }}">
+                <input type="hidden" name="departure" value="{{ departure }}">
+                <input type="hidden" name="arrival" value="{{ arrival }}">
+                <input type="hidden" name="fare" value="{{ fare }}">
+
+                <h3 style="text-align: center; margin-top: 20px;">Select Payment Method</h3>
+                <div class="form-group">
+                    <label><input type="radio" name="payment_method" value="paypal" checked> PayPal</label><br>
+                    <label><input type="radio" name="payment_method" value="bank"> Bank Transfer</label>
+                </div>
+
+                <button type="submit" class="pay-btn">Pay Now</button>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>

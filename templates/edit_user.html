@@ -1,0 +1,42 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User</title>
+    <link rel="stylesheet" href="path/to/your/styles.css">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('admin_dashboard') }}">Overview</a>
+        <a href="{{ url_for('manage_users') }}">Manage Users</a>
+        <a href="#">Manage Journeys</a>
+        <a href="#">Manage Bookings</a>
+        <a href="#">Update Fares</a>
+        <a href="#">View Reports</a>
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </nav>
+
+    <main>
+        <h2>Edit User</h2>
+
+        <form action="{{ url_for('edit_user', user_id=user['id']) }}" method="POST">
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" name="email" value="{{ user['email'] }}" required>
+            </div>
+
+            <div>
+                <button type="submit">Update</button>
+                <a href="{{ url_for('manage_users') }}">Cancel</a>
+            </div>
+        </form>
+
+    </main>
+</body>
+</html>

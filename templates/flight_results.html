@@ -1,0 +1,64 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flight Search Results</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background-color: #f4f4f4;
+    }
+    h2 {
+      color: #333;
+    }
+    .flight {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .flight p {
+      margin: 0.5rem 0;
+    }
+    .book-button {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.5rem 1rem;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .book-button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Available Flights</h2>
+
+  {% if flights %}
+    {% for flight in flights %}
+      <div class="flight">
+        <p><strong>{{ flight.origin }}</strong> → <strong>{{ flight.destination }}</strong></p>
+        <p>Departure Time: {{ flight.departure_time }}</p>
+        <p>Arrival Time: {{ flight.arrival_time }}</p>
+        <p>Airline: {{ flight.airline }}</p>
+        <p>Price: ${{ flight.price }}</p>
+        <a class="book-button" href="{{ url_for('flight_details', journey_id=flight.journey_id) }}">Book Now</a>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No flights found.</p>
+  {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,559 @@
+/* StudentName=Nang Phwe Hleng Hun */
+/* StudentID=24043841 */
+
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(100%);
+}
+
+/* Hero Content Container */
+.hero-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Nav bar in top right */
+nav {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #9b6d39;
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #f39c12;
+}
+
+/* Centered Heading */
+.hero-content h2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #9b6d39;
+  font-size: 2.5em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    top: 20px;
+    right: 20px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .hero-content h2 {
+    font-size: 2em;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h2 {
+    font-size: 1.5em;
+  }
+
+  nav ul li a {
+    font-size: 16px;
+  }
+}
+
+
+/*no flight found*/
+.flash-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  cursor: pointer;
+}
+
+.flash-message {
+  background-color: #f44336; /* red background */
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Search Box Section */
+.search-box {
+  padding: 2rem 0;
+  background-color: #e6f7ff;
+  text-align: center;
+}
+
+/* Add margins to the search box container on small screens */
+@media (max-width: 768px) {
+  .search-box {
+    padding: 2rem 1rem; /* Adds left and right padding for small screens */
+  }
+}
+
+.search-box h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.search-box form {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20px; /* space between the radio options */
+  align-items: center;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.form-control {
+  height: 45px; /* Match your other input heights */
+  font-size: 1rem;
+  padding: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+
+
+.form-inline-button {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-inline-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-inline-box label {
+  font-size: 1rem;
+}
+
+.class-container {
+  display: inline-block;
+  min-width: 150px;
+}
+
+.form-inline-box label,
+.form-inline-box input,
+.form-inline-box select {
+  flex: 1;
+}
+
+/* General styling for all inputs and selects */
+.form-inline-box input[type="text"],
+.form-inline-box input[type="date"],
+.form-inline-box input[type="number"],
+.form-inline-box select,
+.form-inline-button select {
+  height: 45px;
+  padding: 0 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+/* Width control */
+.form-inline-box input[type="text"],
+.form-inline-box input[type="date"],
+.form-inline-box select {
+  width: 180px;
+}
+
+.form-inline-box input[name="passengers"] {
+  width: 100px;
+  text-align: center;
+}
+
+/* Radio and checkbox spacing */
+.form-inline-button input[type="radio"],
+.form-inline-box input[type="radio"],
+.form-inline-button input[type="checkbox"],
+.form-inline-box input[type="checkbox"] {
+  margin-right: 0.25rem;
+}
+
+.form-inline-button label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Dropdown min width */
+.form-inline-button select {
+  width: auto;
+  min-width: 150px;
+  margin-left: 1rem;
+}
+
+
+
+
+
+.switch-arrow-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+/* Large screen */
+@media (min-width: 768px) {
+  .switch-arrow-container {
+    transform: rotate(45deg); /* Rotate the container */
+  }
+}
+
+/* Small screen */
+@media (max-width: 767px) {
+  .switch-arrow-container {
+    transform: rotate(0deg); /* Keep the container unrotated */
+  }
+}
+
+.switch-arrow {
+  padding: 0.75rem;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.switch-arrow:hover {
+  background-color: #0056b3;
+}
+
+button[type="submit"] {
+  padding: 0.75rem 1.5rem;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+  .form-inline-button,
+  .form-inline-box {
+    flex-direction: column; /* Stack elements vertically on smaller screens */
+  }
+
+  .form-inline-button label,
+  .form-inline-box input,
+  .form-inline-button select,
+  .form-inline-box select,
+  .form-inline-button button,
+  .form-inline-box button {
+    flex: none;
+    min-width: 100%; /* Full width on smaller screens */
+  }
+}
+
+/*picture*/
+/* Destination Section */
+/* General Section Styling */
+.destination {
+  padding: 60px 20px;
+  background-color: #e6f7ff; /* Light gray background */
+  text-align: center;
+}
+
+.search__header {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.section__description {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* Grid Layout */
+.destination__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+/* Destination Cards */
+.destination__card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  text-align: center;
+}
+
+/* Destination Name */
+
+.destination__content {
+  display: flex;
+  justify-content: space-between; /* Align "London" and price on opposite sides */
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #333;
+  padding: 15px 25px;
+}
+
+.destination__card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.destination__card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Description Text */
+.destination__card b {
+  display: block;
+  font-size: 1rem;
+  color: #777;
+  padding: 10px 15px;
+}
+
+/* Button Styling */
+.destination__card button {
+  background: #d32f2f; /* Emirates Red */
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 15px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.destination__card button:hover {
+  background: #b71c1c;
+}
+
+.carousel {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-item {
+  flex: 0 0 100%;
+  height: 400px; /* Adjust as needed */
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonials {
+  background-image: url("../images/t5.avif");
+  background-size: cover;
+  background-position: center;
+  padding: 40px;
+  color: #fff;
+  text-align: center;
+}
+
+.testimonial-container {
+  display: flex;
+  flex-wrap: wrap; /* Allows testimonials to wrap to the next line if needed */
+  justify-content: center;
+  gap: 20px; /* Adds space between testimonials */
+}
+
+.testimonial {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 300px; /* Limits the width of each testimonial */
+  flex: 1 1 calc(25% - 40px); /* Flex property for responsive design */
+  text-align: left; /* Aligns text to the left for better readability */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.testimonial img {
+  border-radius: 50%; /* Makes the image circular */
+  width: 100px; /* Sets a fixed width */
+  height: 100px; /* Sets a fixed height */
+  object-fit: cover; /* Ensures the image covers the entire area */
+  margin-bottom: 15px; /* Adds space between the image and the text */
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* Styling for the About Us and Contact Us links */
+.info-links {
+  font-size: 1rem; /* Bigger size for "About Us" and "Contact Us" */
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.info-links a {
+  color: #007bff; /* Color for the links */
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+.info-links a:hover {
+  text-decoration: underline;
+}
+
+/* Responsiveness for Small Screens */
+@media (max-width: 768px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 2em;
+  }
+
+  .search-box h2 {
+    font-size: 1.8em;
+  }
+}
+
+/* Footer Styling */
+footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  border-radius: 8px;
+}
+
+/*footer*/
+.financial-protection {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #333;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 0;
+}
+
+.financial-protection p {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.financial-protection a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.financial-protection a:hover {
+  text-decoration: underline;
+}
+
+.financial-protection footer {
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+  margin-top: 20px;
+}
+
+.financial-protection strong {
+  font-weight: bold;
+}

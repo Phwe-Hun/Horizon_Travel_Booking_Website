@@ -1,0 +1,111 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Travel - Book Your Flight</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/flight.css')}}">
+    
+</head>
+<body>
+
+    <header>
+        <section class="hero">
+            <img src="{{url_for('static', filename='images/t0.avif')}}" alt="Adventure Destination" class="hero-image">
+            <div class="hero-content">
+                <h2>Explore the World with <br>Horizon Travel</h2>
+                <nav>
+                    <ul>
+                        <li><a href="{{url_for('home')}}">Home</a></li>
+                        <li><a href="{{url_for('flight')}}">Flights</a></li>
+                        <li><a href="{{url_for('booking')}}">Booking</a></li>
+                        <li><a href="{{url_for('signin')}}">Sign In</a></li>
+                        <li><a href="{{url_for('signup')}}">Sign Up</a></li>
+                    </ul>
+                </nav>   
+            </div>
+        </section>
+    </header>
+
+    
+
+    <body>
+        <h2>Flight Routes We Offer</h2>
+
+        <div class="routes-container">
+          <div class="route"><div class="cities">Newcastle → Bristol</div><div class="times">17:45 → 19:00</div><div class="price">£90.00</div></div>
+          <div class="route"><div class="cities">Bristol → Newcastle</div><div class="times">09:00 → 10:15</div><div class="price">£90.00</div></div>
+          <div class="route"><div class="cities">Cardiff → Edinburgh</div><div class="times">07:00 → 08:30</div><div class="price">£90.00</div></div>
+          <div class="route"><div class="cities">Bristol → Manchester</div><div class="times">12:30 → 13:30</div><div class="price">£80.00</div></div>
+          <div class="route"><div class="cities">Manchester → Bristol</div><div class="times">13:20 → 14:20</div><div class="price">£80.00</div></div>
+          <div class="route"><div class="cities">Bristol → London</div><div class="times">13:00 → 14:15</div><div class="price">£80.00</div></div>
+          <div class="route"><div class="cities">London → Manchester</div><div class="times">13:00 → 14:00</div><div class="price">£100.00</div></div>
+          <div class="route"><div class="cities">Manchester → Glasgow</div><div class="times">12:20 → 13:30</div><div class="price">£100.00</div></div>
+          <div class="route"><div class="cities">Bristol → Glasgow</div><div class="times">08:40 → 09:45</div><div class="price">£110.00</div></div>
+          <div class="route"><div class="cities">Glasgow → Newcastle</div><div class="times">14:30 → 15:45</div><div class="price">£100.00</div></div>
+          <div class="route"><div class="cities">Newcastle → Manchester</div><div class="times">16:15 → 17:05</div><div class="price">£100.00</div></div>
+          <div class="route"><div class="cities">Manchester → Bristol</div><div class="times">18:25 → 19:30</div><div class="price">£80.00</div></div>
+          <div class="route"><div class="cities">Bristol → Manchester</div><div class="times">06:20 → 07:20</div><div class="price">£80.00</div></div>
+          <div class="route"><div class="cities">Portsmouth → Dundee</div><div class="times">12:00 → 14:00</div><div class="price">£120.00</div></div>
+          <div class="route"><div class="cities">Dundee → Portsmouth</div><div class="times">10:00 → 12:00</div><div class="price">£120.00</div></div>
+          <div class="route"><div class="cities">Edinburgh → Cardiff</div><div class="times">18:30 → 20:00</div><div class="price">£90.00</div></div>
+          <div class="route"><div class="cities">Southampton → Manchester</div><div class="times">12:00 → 13:30</div><div class="price">£90.00</div></div>
+          <div class="route"><div class="cities">Manchester → Southampton</div><div class="times">19:00 → 20:30</div><div class="price">£90.00</div></div>
+          <div class="route"><div class="cities">Birmingham → Newcastle</div><div class="times">17:00 → 17:45</div><div class="price">£100.00</div></div>
+          <div class="route"><div class="cities">Newcastle → Birmingham</div><div class="times">07:00 → 07:45</div><div class="price">£100.00</div></div>
+          <div class="route"><div class="cities">Aberdeen → Portsmouth</div><div class="times">08:00 → 09:30</div><div class="price">£100.00</div></div>
+        </div>
+        
+        <p>Use the <a href="{{ url_for('home') }}">Home page</a> to search for and book flights.</p>
+        
+    
+
+        <div class="side-by-side">
+            <div class="fixed-fares">
+                <h3>Fixed Fares</h3>
+                <ul>
+                    <li>Dundee-Portsmouth: £120</li>
+                    <li>Bristol-Manchester: £80</li>
+                    <li>Bristol-Newcastle: £90</li>
+                    <li>Cardiff-Edinburgh: £90</li>
+                    <!-- Add more fares as needed -->
+                </ul>
+            </div>
+            
+            <div class="seat-type">
+                <h3>Seat Types</h3>
+                <ul>
+                    <li>Business and Economy class seats.</li>
+                    <li>Business fare is twice the Standard fare.</li>
+                    <li>20% Business class and 80% Economy seats.</li>
+                </ul>
+            </div>
+        </div>
+        
+        
+        <section class="booking-discounts">
+            <h3>Booking Discounts</h3>
+            <p>Book in advance and save!</p>
+            <ul>
+                <li>80-90 days in advance: 25% off</li>
+                <li>60-79 days in advance: 15% off</li>
+                <li>45-59 days in advance: 10% off</li>
+                <li>Under 45 days: No discount</li>
+            </ul>
+        </section>
+        
+        
+            
+        
+        <footer class="footer">
+            <p>&copy; 2025 Horizon Travels. All rights reserved.</p>
+        </footer>
+
+
+
+</body>
+</html>

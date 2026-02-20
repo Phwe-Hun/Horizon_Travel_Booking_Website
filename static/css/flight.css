@@ -1,0 +1,282 @@
+/* StudentName=Nang Phwe Hleng Hun */
+/* StudentID=24043841 */
+
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(100%);
+}
+
+/* Hero Content Container */
+.hero-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Nav bar in top right */
+nav {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #9b6d39;
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #f39c12;
+}
+
+/* Centered Heading */
+.hero-content h2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #9b6d39;
+  font-size: 2.5em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    top: 20px;
+    right: 20px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .hero-content h2 {
+    font-size: 2em;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h2 {
+    font-size: 1.5em;
+  }
+
+  nav ul li a {
+    font-size: 16px;
+  }
+}
+
+/* Heading Styles */
+h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin: 2rem 0 1.5rem;
+  color: #1e1e1e;
+}
+
+/* Container for the routes in two columns */
+.routes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+  padding: 0 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Route Card Styles */
+.route {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-left: 4px solid #007bff;
+  padding: 1rem 1.25rem;
+  font-size: 1.05rem;
+  color: #333;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s, border-left 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.route:hover {
+  background-color: #f0f8ff;
+  border-left: 4px solid #0056b3;
+}
+
+.route .cities {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.route .times {
+  color: #555;
+}
+
+.route .price {
+  font-weight: bold;
+  color: #007bff;
+}
+
+/* Paragraph Styling */
+p {
+  text-align: center;
+  margin: 2rem auto;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Link Styling */
+a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Side-by-Side Layout for Fixed Fares and Seat Types */
+.side-by-side {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px; /* Adds space between the two sections */
+  margin-top: 30px;
+}
+
+.fixed-fares,
+.seat-type {
+  flex: 1;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.fixed-fares {
+  background-color: #dff0fb; /* Light gray background for fixed fares */
+}
+
+.seat-type {
+  background-color: #e9f7fd; /* Light blue background for seat types */
+}
+
+.fixed-fares h3,
+.seat-type h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.fixed-fares ul,
+.seat-type ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fixed-fares ul li,
+.seat-type ul li {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+  .side-by-side {
+    flex-direction: column; /* Stacks the sections vertically on smaller screens */
+  }
+
+  .fixed-fares,
+  .seat-type {
+    margin-bottom: 20px; /* Adds space between stacked sections */
+  }
+}
+
+/* Booking Discounts Section */
+.booking-discounts {
+  background-color: #5cb8f5;
+  color: white;
+  padding: 40px;
+  margin-top: 30px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.booking-discounts h3 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.booking-discounts p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.booking-discounts ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.booking-discounts ul li {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+/* Footer */
+.footer {
+  background-color: #333;
+  padding: 20px;
+  text-align: center;
+}
+
+footer p {
+  color: rgb(170, 165, 165); /* Makes <p> inside footer black */
+  margin: 0;
+}

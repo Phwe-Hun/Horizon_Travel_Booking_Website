@@ -1,0 +1,76 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+</head>
+<body>
+    <header>
+        <section class="hero">
+            <img src="{{ url_for('static', filename='images/t0.avif') }}" alt="Adventure Destination" class="hero-image">
+            <div class="hero-content">
+                <h2>Explore the World with <br>Horizon Travel</h2>
+                <nav>
+                    <ul>
+                        <li><a href="{{ url_for('home') }}">Home</a></li>
+                        <li><a href="{{ url_for('flight') }}">Flights</a></li>
+                        <li><a href="{{ url_for('booking') }}">Booking</a></li>
+                        <li><a href="{{ url_for('signin') }}">Sign In</a></li>
+                        <li><a href="{{ url_for('signup') }}">Sign Up</a></li>
+                    </ul>
+                </nav>   
+            </div>
+        </section>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div id="flash-messages">
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}" onclick="this.style.display='none'">
+                {{ message }}
+                </div>
+            {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="booking-body">
+        <h2 class="booking-title">Your Bookings</h2>
+
+        <table class="booking-table">
+            <tr>
+                <th>Booking ID</th>
+                <th>Journey</th>
+                <th>Departure Date</th>
+                <th>Return Date</th>
+                <th>Action</th>
+            </tr>
+            
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking['booking_id'] }}</td>
+                <td>{{ booking['journey_id'] }}</td>
+                <td>{{ booking['departure_time'] }}</td>
+                <td>{{ booking['arrival_time'] }}</td>
+                <td>
+                    {% if booking['status'] != 'Cancelled' %}
+                        <form method="POST" action="{{ url_for('cancel_booking', booking_id=booking['booking_id']) }}">
+                            <button type="submit" class="cancel-button">Cancel</button>
+                        </form>
+                    {% else %}
+                        <span class="cancelled-status">Cancelled</span>
+                    {% endif %}
+                </td>
+            
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

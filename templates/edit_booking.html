@@ -1,0 +1,65 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <h1> Booking</h1>
+    <form action="{{ url_for('booking', booking_id=booking.id) }}" method="POST">
+        
+        <label for="user_id">User ID:</label>
+        <input type="text" name="user_id" value="{{ booking.user_id }}" readonly><br><br>
+        
+        <label for="journey_id">Journey ID:</label>
+        <input type="text" name="journey_id" value="{{ booking.journey_id }}" readonly><br><br>
+        
+        <label for="departure_time">Departure Time:</label>
+        <input type="text" name="departure_date" value="{{ booking.departure_date }}" required><br><br>
+
+        <label for="arrival_time">Arrival Time:</label>
+        <input type="text" name="arrival_date" value="{{ booking.return_date }}" required><br><br>
+
+        <label for="status">Booking Status:</label>
+        <select name="status" required>
+            <option value="Pending" {% if booking.status == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="Confirmed" {% if booking.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+            <option value="Cancelled" {% if booking.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+        </select><br><br>
+
+        <button type="submit">Update Booking</button>
+    </form>
+
+</body>
+</html>

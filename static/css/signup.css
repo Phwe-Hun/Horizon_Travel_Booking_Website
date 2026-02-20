@@ -1,0 +1,141 @@
+/* StudentName=Nang Phwe Hleng Hun */
+/* StudentID=24043841 */
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: url('../images/t7.avif') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Arial', sans-serif;
+}
+
+.sign-up-container {
+    background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+}
+
+
+.create-account-form h2 {
+    margin-bottom: 2rem;
+    color: #333;
+    text-align: center;
+}
+
+.create-account-form p{
+    text-align: center;
+}
+
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.form-section {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.create-account-form, .social-signup {
+    flex: 1;
+    margin: 0 0rem; /* Add margin between sections */
+}
+
+.create-account-form h2, .social-signup h2 {
+    text-align: center;
+    font-size: 1.5rem; /* Adjust font size */
+    color: #333;
+}
+
+
+button {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #1e90ff;
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 0.5rem; /* Add margin between buttons */
+}
+
+button:hover {
+    background-color: #1c86ee;
+}
+
+.icon-buttons {
+    display: flex;
+    justify-content: space-around;
+}
+
+.icon-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    border: none;
+    cursor: pointer;
+}
+
+.icon-buttons .google-signup {
+    background-color: #db4437;
+    color: #ffffff;
+}
+
+.icon-buttons .google-signup:hover {
+    background-color: #c23321;
+}
+
+.icon-buttons .apple-signup {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.icon-buttons .apple-signup:hover {
+    background-color: #333333;
+}

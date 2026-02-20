@@ -1,0 +1,108 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Travel - Book Your Flight</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/aboutus.css')}}">
+    
+</head>
+<body>
+
+    <header>
+        <section class="hero">
+            <img src="{{url_for('static', filename='images/t0.avif')}}" alt="Adventure Destination" class="hero-image">
+            <div class="hero-content">
+                <h2>Explore the World with <br>Horizon Travel</h2>
+                <nav>
+                    <ul>
+                        <li><a href="{{url_for('home')}}">Home</a></li>
+                        <li><a href="{{url_for('flight')}}">Flights</a></li>
+                        <li><a href="{{url_for('booking')}}">Booking</a></li>
+                        <li><a href="{{url_for('signin')}}">Sign In</a></li>
+                        <li><a href="{{url_for('signup')}}">Sign Up</a></li>
+                    </ul>
+                </nav>   
+            </div>
+        </section>
+    </header>
+    
+
+
+<section class="about">
+
+    <!-- Full-width About Us section -->
+    <h1>About Us</h1>
+    <p>
+        At Horizon Travel, we believe that travel is more than just reaching a destination — it’s about creating lasting memories and experiences along the way. Since our founding in 2010, we’ve dedicated ourselves to helping travelers explore the world with ease and confidence. Whether you're seeking a budget-friendly getaway or a luxurious escape, we offer tailored flight booking solutions for every type of traveler.
+
+From chasing sunsets in exotic locations to attending important business meetings, Horizon Travel ensures you get there seamlessly. Our goal is to make every journey unforgettable by providing expert advice, flexible options, and unmatched customer service.
+
+Join us as we continue to help you discover new horizons, one flight at a time.</p>
+
+    <hr class="divider">
+
+    <!-- Grid for the three grouped sections -->
+    <div class="about-grid">
+
+        <!-- Discuss an existing booking -->
+        <div class="about-box">
+            <img src="{{url_for('static', filename='images/discuss.jpg')}}" alt="Our Mission">
+            <div class = "text">
+            <h3>Our Mission</h3>
+            <p>To empower travelers by simplifying the booking process and providing unbeatable service, making your journeys as smooth as possible.</p>
+            </div>
+        </div>
+
+        <!-- Help while on holiday -->
+        <div class="about-box">
+            <img src="{{url_for('static', filename='images/helponholiday.jpg')}}" alt="Meet Our Team">
+            <div class = "text">
+            <h3>Meet Our Team</h3>
+            <p>Our team is made up of passionate travel enthusiasts, tech innovators, and customer service experts. Together, we strive to bring your travel dreams to life.</p>
+            </div>
+        </div>
+        
+        <!-- Our Address -->
+        <div class="about-box">
+            <img src="{{url_for('static', filename='images/helponholiday.jpg')}}" alt="Our Values">
+            <div class = "text">
+            <h3>Our Values</h3>
+            <ul>
+                <li><strong>Excellence:</strong> We deliver top-notch services and aim for customer delight.</li>
+                <li><strong>Innovation:</strong> Constantly improving to make your booking experience seamless.</li>
+                <li><strong>Sustainability:</strong> Supporting eco-friendly practices for a greener planet.</li>
+                <li><strong>Community:</strong> Building connections through travel.</li>
+            </ul>
+            </div>
+        </div>
+
+        <!-- Help while on holiday -->
+        <div class="about-box">
+            <img src="{{url_for('static', filename='images/helponholiday.jpg')}}" alt="Meet Our Team">
+            <div class = "text">
+            <h3>Our History</h3>
+            <p>Founded in 2010, Horizon Travel began with the simple mission to make travel more accessible to everyone. Over the years, we’ve expanded our services, refined our platform, and built a strong community of travelers who trust us with their journey.</p>
+            </div>
+        </div>
+        
+        <!-- Help while on holiday -->
+        <div class="about-box">
+            <img src="{{url_for('static', filename='images/helponholiday.jpg')}}" alt="Meet Our Team">
+            <div class = "text">
+            <h3>Our Partnerships</h3>
+            <p>We work closely with world-class airlines, hotels, and tour operators to bring you the best offers and services. Our trusted partners include airlines like XYZ Airways, and we collaborate with global hotel chains like ABC Hotels.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<footer>
+    <p>&copy; 2025 Horizon Travel. All rights reserved.</p>
+</footer>
+</body>
+</html>

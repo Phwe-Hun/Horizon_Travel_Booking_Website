@@ -1,0 +1,63 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+
+
+<!-- sign-in.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signin.css') }}">
+    <!-- Add Font Awesome for the arrow icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="sign-in-container">
+        <!-- Back Arrow Inside the Form -->
+        <div class="back-arrow-container">
+            <a href="{{url_for('home')}}" class="back-arrow">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+        </div>
+        <div class="sign-in-form">
+            <p>Welcome Back to </p>
+            <h2>Horizon Travel !</h2>
+            
+            {% if request.args.get('success') %}
+            <p style="color: green;">{{ request.args.get('success') }}</p>
+            {% endif %}
+
+            {% if error %}
+            <p style="color: red;">{{ error }}</p>
+            {% endif %}
+
+
+
+            <form action="{{ url_for('signin') }}" method="POST" autocomplete="off">
+
+                <div class="input-group">
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <button type="submit">Sign In</button>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#">Forgot Password?</a>
+                    <p>Don't have an account? <a href="{{url_for('signup')}}">Sign Up</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/BPS.css') }}">
+</head>
+<body>
+
+    <div class="ticket">
+        <div class="glass-wrapper">
+            <h2 class="flight-details-title">{{ from_city }} ➜ {{ to_city }}</h2>
+
+            <!-- Flight details -->
+            <div class="flight-details-row">
+                <span class="flight-label">Departure</span>
+                <span class="flight-colon">:</span>
+                <span class="flight-value">{{ departure }}</span>
+            </div>
+
+            <div class="flight-details-row">
+                <span class="flight-label">Destination</span>
+                <span class="flight-colon">:</span>
+                <span class="flight-value">{{ arrival }}</span>
+            </div>
+
+            <div class="flight-details-row">
+                <span class="flight-label">Fare</span>
+                <span class="flight-colon">:</span>
+                <span class="flight-value">£ {{ fare }}</span>
+            </div>
+
+            <!-- Booking Form -->
+            <form action="{{ url_for('process_booking') }}" method="POST" class="payment-form">
+                <input type="hidden" name="journey_id" value="{{ journey_id }}">
+                <input type="hidden" name="from_city" value="{{ from_city }}">
+                <input type="hidden" name="to_city" value="{{ to_city }}">
+                <input type="hidden" name="departure_time" value="{{ departure }}">
+                <input type="hidden" name="arrival_time" value="{{ arrival }}">
+                <input type="hidden" name="fare" value="{{ fare }}">
+            
+                <!-- Full Name Field -->
+                <div class="form-group inline-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+            
+                <!-- Email Address Field -->
+                <div class="form-group inline-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            
+                <!-- Submit button -->
+                <button type="submit" class="pay-btn">Proceed to Pay</button>
+            </form>
+            
+        </div>
+    </div>
+
+</body>
+</html>

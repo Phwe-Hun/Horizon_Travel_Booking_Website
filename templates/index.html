@@ -1,0 +1,408 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Travel - Book Your Flight</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+    
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-container" onclick="dismissFlash()">
+        {% for message in messages %}
+          <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% endwith %}
+  
+
+    <header>
+        <section class="hero">
+            <img src="{{url_for('static', filename='images/t0.avif')}}" alt="Adventure Destination" class="hero-image">
+            <div class="hero-content">
+                <h2>Explore the World with<br>Horizon Travel</h2>
+                <nav>
+                    <ul>
+                        <li><a href="{{url_for('home')}}">Home</a></li>
+                        <li><a href="{{url_for('flight')}}">Flights</a></li>
+                        <li><a href="{{url_for('booking')}}">Booking</a></li>
+                        <li><a href="{{url_for('signin')}}">Sign In</a></li>
+                        <li><a href="{{url_for('signup')}}">Sign Up</a></li>
+                    </ul>
+                </nav>
+                
+            </div>
+        </section>
+    </header>
+
+    <section class="search-box">
+        <h2>Discover your next dream destination</h2>
+
+        <form action="{{ url_for('search_flight') }}" method="POST">
+            <div class="form-inline-button">
+                <!-- Trip Type (Radio Buttons) -->
+                <div class="form-group radio-group">
+                    <label>
+                      <input type="radio" name="trip_type" value="one_way" id="one_way" checked> One Way
+                    </label>
+                    <label>
+                      <input type="radio" name="trip_type" value="round_trip" id="round_trip"> Round Trip
+                    </label>
+                </div>
+
+                <!-- Flatpickr CSS -->
+                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+                <!-- Flatpickr JS -->
+                <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+                  
+                <label><input type="radio" name="trip_type" value="multi_city"> Multi-City</label>
+                
+                <!-- Travel Class (Dropdown) -->
+                <label for="class">Class:</label>
+                <select id="class" name="class">
+                    <option value="economy" selected>Economy</option>
+                    <option value="premium_economy">Premium Economy</option>
+                    <option value="business">Business</option>
+                    <option value="first_class">First Class</option>
+                </select>
+                
+            
+                <!-- Direct Flight Only (Checkbox) -->
+                <label>
+                    <input type="checkbox" name="direct_flight" value="yes">
+                    Direct Flight Only
+                </label>
+            </div>
+        
+            <br>
+
+            <div class="form-inline-box">    
+                
+                
+                <input list="city-options" type="text" id="from" name="origin" placeholder="Enter departure" required>
+                  
+                <div class="switch-arrow-container">
+                    <button type="button" class="switch-arrow" onclick="switchFields()">⇆</button>
+                </div>
+                <input list="city-options" type="text" id="to" name="destination" placeholder="Enter destination" required>
+                
+                <!-- Departure Date -->
+                <div class="form-group" id="departure_date_container">
+                    <input type="text" id="departure_date" name="departure_date" class="form-control"
+                        placeholder="Departure Date (dd/mm/yyyy)" required>
+                </div>
+                
+                <!-- Return Date (hidden by default) -->
+                <div class="form-group" id="return_date_container" style="display: none;">
+                    <input type="text" id="return_date" name="return_date" class="form-control"
+                        placeholder="Return Date (dd/mm/yyyy)">
+                </div>
+                
+
+
+                <input type="number" name="passengers" placeholder="Passenger" min="1" max="10" required>
+
+                <button type="submit">Search Flights</button>
+            </div>
+        </form>
+    </section>
+
+    <datalist id="city-options">
+        <option value="Bristol">
+        <option value="London">
+        <option value="Newcastle">
+        <option value="Cardiff">
+        <option value="Edinburgh">
+        <option value="Manchester">
+        <option value="Glasgow">
+        <option value="Portsmouth">
+        <option value="Dundee">
+        <option value="Southampton">
+        <option value="Birmingham">
+        <option value="Aberdeen">
+            
+    </datalist>
+
+     <script>
+        window.onload = function() {
+        const datalist = document.getElementById("city-options");
+        const options = Array.from(datalist.options);
+    
+        // Sort options alphabetically
+        options.sort((a, b) => a.value.localeCompare(b.value));
+    
+        // Remove existing options and append sorted ones
+        datalist.innerHTML = '';
+        options.forEach(option => datalist.appendChild(option));
+        };
+    </script>
+
+    <script>
+        function switchFields() {
+          const fromInput = document.getElementById("from");
+          const toInput = document.getElementById("to");
+      
+          // Debugging: Check if the elements are found
+          console.log("fromInput:", fromInput);
+          console.log("toInput:", toInput);
+      
+          // If both are valid (not null), proceed with swapping
+          if (fromInput && toInput) {
+            const temp = fromInput.value;
+            fromInput.value = toInput.value;
+            toInput.value = temp;
+          } else {
+            console.log("Error: One or both input elements were not found!");
+          }
+        }
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const departureDateInput = document.getElementById("departureDate");
+
+            // Get the current date and format it as YYYY-MM-DD
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = (now.getMonth() + 1).toString().padStart(2, '0');
+            const day = now.getDate().toString().padStart(2, '0');
+
+            // Format the current date as YYYY-MM-DD
+            const currentDate = `${year}-${month}-${day}`;
+
+            // Set the min attribute to the current date (disable past dates)
+            departureDateInput.setAttribute("min", currentDate);
+        });
+    </script>
+
+    <!-- Activate the datepickers -->
+    <script>
+        flatpickr("#departure_date", {
+        dateFormat: "d/m/Y"
+        });
+    
+        flatpickr("#return_date", {
+        dateFormat: "d/m/Y"
+        });
+    </script>
+
+    <script>
+        // Initialize flatpickr
+        flatpickr("#departure_date", {
+        dateFormat: "d/m/Y"
+        });
+    
+        flatpickr("#return_date", {
+        dateFormat: "d/m/Y"
+        });
+    
+        // Toggle return date input
+        const oneWayRadio = document.querySelector('input[value="one_way"]');
+        const roundTripRadio = document.querySelector('input[value="round_trip"]');
+        const returnDateContainer = document.getElementById('return_date_container');
+    
+        oneWayRadio.addEventListener('change', function () {
+        if (oneWayRadio.checked) {
+            returnDateContainer.style.display = 'none';
+            document.getElementById('return_date').value = '';
+        }
+        });
+    
+        roundTripRadio.addEventListener('change', function () {
+        if (roundTripRadio.checked) {
+            returnDateContainer.style.display = 'block';
+        }
+        });
+    </script>
+  
+  
+  
+  
+  
+
+
+    <hr>
+
+    <section class="destination" id="destination">
+        <div class="section__container destination__container">
+        <h2 class="search__header">Top Destination</h2>
+        <p class="section__description">Find out what are the best destination in the World!</p>
+            <div class="destination__grid">
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/lon.jpg')}}" alt="destination">
+                    <div class="destination__content">
+                          <span>London</span>
+                          <span>from £100</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>    
+                </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/new.jpg')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Newcastle</span>
+                        <span>from £90</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/Bri.jpg')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Bristol</span>
+                        <span>from £80</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                    </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/car.avif')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Cardiff</span>
+                        <span>from £90</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                    </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/edin.jpg')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Edinburgh</span>
+                        <span>from £90</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/man.jpg')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Manchester</span>
+                        <span>from £80</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/glas.webp')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Glasgow</span>
+                        <span>from £90</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/pos.png')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Portsmouth</span>
+                        <span>from £120</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/dun.webp')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Dundee</span>
+                        <span>from £120</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/sou.jpg')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Southampton</span>
+                        <span>from £90</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/bir.jpg')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Birmingham</span>
+                        <span>from £100</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                </div>
+                <div class="destination__card">
+                    <img src="{{url_for('static', filename='images/aber.avif')}}" alt="destination">
+                    <div class="destination__content">
+                        <span>Aberdeen</span>
+                        <span>from £100</span>
+                    </div>
+                    <b>See our deals and find popular Europe-bound flights that fit your schedule.</b>
+                </div>
+                <!-- Add more items as needed -->
+            </div> 
+        </div>
+    </div>
+    </section>
+
+    <div class="testimonials">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonial-container">
+          <div class="testimonial">
+            <img src="{{url_for('static', filename='images/h1.avif')}}" alt="Happy Customer">
+            <p>"Booking my trip was a breeze! The website is super user-friendly, and the process was quick and simple."
+                – Sarah M., New York</p>
+          </div>
+          <div class="testimonial">
+            <img src="{{url_for('static', filename='images/h2.avif')}}" alt="Happy Customer">
+            <p>"I found the perfect deal in minutes! The filters made it so easy to narrow down my options."
+                – John D., California</p>
+          </div>
+          <div class="testimonial">
+            <img src="{{url_for('static', filename='images/h3.avif')}}" alt="Happy Customer">
+            <p>"Amazing customer support! They were quick to help with my booking and made everything easy."
+                – Emily R., Florida</p>
+          </div>
+          <div class="testimonial">
+            <img src="{{url_for('static', filename='images/h4.avif')}}" alt="Happy Customer">
+            <p>"I booked my flight and hotel without any issues. The travel guides were really helpful, too!"
+                – Mark L., Texas</p>
+          </div>
+          <div class="testimonial">
+            <img src="{{url_for('static', filename='images/h5.avif')}}" alt="Happy Customer">
+            <p>"Horizon Travel is by far the best! Simple to use, great deals, and I felt secure throughout."
+                – Rachel B., Illinois</p>
+          </div>
+          
+          <!-- Add more testimonials with photos as needed -->
+        </div>
+      </div>
+      
+      
+
+
+
+    <div class="financial-protection">
+        <p class="info-links">" Find out more <a href="{{url_for('aboutus')}}">about</a> our company and how we can <a href="{{url_for('contactus')}}">assist</a> you. "</p>
+        <p>Payments Accepted: We accept payments via PayPal, and other popular options.
+            Financial Protection: Flight-inclusive packages on HorizonTravel.com are <br> protected by the ATOL scheme 
+            (ATOL number 5788). ATOL protection does not cover all services, but financial protection may still apply.<br> 
+            Please refer to our terms for more details. If you don’t receive an ATOL Certificate, your booking is not protected.<br> 
+            Only the listed parts of your trip are ATOL protected. 
+            Insurance for Non-Flight Packages: Non-flight packages are fully protected through insurance 
+            by International Passenger Protection Limited, underwritten by Liberty Mutual Insurance Europe SE. For more details or to 
+            learn about the ATOL Certificate, visit <a href="http://www.caa.co.uk" target="_blank">www.caa.co.uk</a><br>. Compliance: IATA 
+            (Opens in a new window) &#169; 2025 Horizon Travel, Inc. All rights reserved. Horizon Travel and its logo are trademarks of 
+            Horizon Travel, Inc.
+        </p>
+    
+    
+        <footer>
+            <p>&#169; 2025 Horizon Travel, Inc. All rights reserved. Horizon Travel and its logo are trademarks of Horizon Travel, Inc.</p>
+        </footer>
+    </div>
+    
+
+    <script>
+        function dismissFlash() {
+          const container = document.querySelector('.flash-container');
+          if (container) {
+            container.style.display = 'none';
+          }
+        }
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flight Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background-color: #f4f4f4;
+        }
+        h2 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 1.5rem;
+            background-color: #ffffff;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        button {
+            padding: 0.8rem 1.5rem;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            border: none;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Search for Flights</h2>
+    
+    <form method="POST" action="{{ url_for('search_flight') }}">
+        <label for="source">Origin</label>
+        <input type="text" id="source" name="source" placeholder="Enter departure city" required>
+        
+        <label for="destination">Destination</label>
+        <input type="text" id="destination" name="destination" placeholder="Enter destination city" required>
+        
+        
+        <button type="submit">Search Flights</button>
+    </form>
+
+    {% if flights %}
+        <h3>Available Flights</h3>
+        {% for flight in flights %}
+            <div class="flight">
+                <p><strong>{{ flight.origin }}</strong> → <strong>{{ flight.destination }}</strong></p>
+                <p>Departure Time: {{ flight.departure_time }}</p>
+                <p>Arrival Time: {{ flight.arrival_time }}</p>
+                <p>Airline: {{ flight.airline }}</p>
+                <p>Price: ${{ flight.price }}</p>
+                <a href="{{ url_for('flight_details', flight_id=flight.journey_id) }}">View Details</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No flights found for the selected search criteria.</p>
+    {% endif %}
+
+</body>
+</html>

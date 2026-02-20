@@ -1,0 +1,136 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Travel - Book Your Flight</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/contactus.css')}}">
+    
+</head>
+<body>
+
+    <header>
+        <section class="hero">
+            <img src="{{url_for('static', filename='images/t0.avif')}}" alt="Adventure Destination" class="hero-image">
+            <div class="hero-content">
+                <h2>Explore the World with <br>Horizon Travel</h2>
+                <nav>
+                    <ul>
+                        <li><a href="{{url_for('home')}}">Home</a></li>
+                        <li><a href="{{url_for('flight')}}">Flights</a></li>
+                        <li><a href="{{url_for('booking')}}">Booking</a></li>
+                        <li><a href="{{url_for('signin')}}">Sign In</a></li>
+                        <li><a href="{{url_for('signup')}}">Sign Up</a></li>
+                    </ul>
+                </nav>   
+            </div>
+        </section>
+    </header>
+
+        <section class="contact">
+
+            <!-- Full-width Contact Us section -->
+            <h1>Contact Us</h1>
+            <p>
+                Have a query? First, check our <a href="#" class="faq-link">Frequently Asked Questions</a> page where you’re most likely to find the answer you need.
+                Can’t find the answer you’re looking for? Choose from the options below to contact the right team via email or telephone.  
+                At Horizon Travel, we take pride in providing excellent customer care and are here to assist with any inquiries you may have.
+                Calls from UK BT landlines are free, though calls from mobile phones, other networks, or overseas may incur charges from your operator.  
+                Please note that calls will be recorded for training purposes.
+            </p>
+        
+            <hr class="divider">
+        
+            <!-- Grid for the three grouped sections -->
+            <div class="contact-grid">
+        
+                <!-- Discuss an existing booking -->
+                <div class="contact-box">
+                    <img src="{{url_for('static', filename='images/discuss.jpg')}}" alt="Discuss booking">
+                    <h3>Discuss an existing booking</h3>
+                    <p>Email: <a href="mailto:support@horizontravel.com">support@horizontravel.com</a></p>
+                    <p>Call from abroad: (+44) 1234 567890</p>
+                    <p><strong>Opening Hours</strong></p>
+                    <p>Monday - Friday: 8:00 AM - 8:00 PM</p>
+                    <p>Saturday - Sunday: 10:00 AM - 6:00 PM</p>
+                </div>
+        
+                <!-- Help while on holiday -->
+                <div class="contact-box">
+                    <img src="{{url_for('static', filename='images/helponholiday.jpg')}}" alt="Help on holiday">
+                    <h3>Help while on holiday</h3>
+                    <p>Phone: (+44) 1234 567890</p>
+                    <p>Email: <a href="mailto:support@horizontravel.com">support@horizontravel.com</a></p>
+                    <p>Should you need any assistance whilst on holiday, our Duty Officers are on hand 24/7 to assist with any queries.</p>
+                </div>
+        
+                <!-- Our Address -->
+                <div class="contact-box">
+                    <img src="{{url_for('static', filename='images/ouraddress.jpeg')}}" alt="Our address">
+                    <h3>Our Address</h3>
+                    <p>London</p>
+                    <p>United Kingdom</p>
+                    <p>L1D 3UK</p>
+                </div>
+        
+            </div>
+        
+            <hr class="divider"> <!-- Spacer line to separate sections -->
+
+
+            
+
+
+            <section class="important-notice">
+                <h2>Important Notice</h2>
+                <p>We are aware of fraudulent communications falsely claiming to represent Horizon Travel. These scams often request personal details or payments for services that are not associated with our company.</p>
+                <p><strong>Horizon Travel does not:</strong></p>
+                <ul>
+                    <li>Use email addresses like <code>@gmail.com</code> or <code>@hotmail.com</code>.</li>
+                    <li>Request payments or personal information over unsolicited calls or emails.</li>
+                </ul>
+                <p>If you suspect fraudulent activity, please report it immediately:</p>
+                <ul>
+                    <li><strong>Phone:</strong> (+44) 1234 567890</li>
+                    <li><strong>Email:</strong> <a href="mailto:fraudalerts@horizontravel.com">fraudalerts@horizontravel.com</a></li>
+                </ul>
+            </section>
+        </section>
+
+        
+        
+        <section class="send-message">
+            <p>
+                If you want to send us a message, please fill out the form below:
+            </p>
+            <h2 class="form-heading">Send Us a Message</h2>
+            <form action="submit_form.php" method="post" class="message-form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+        
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                </div>
+        
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                </div>
+            
+                <button type="submit" class="form-button">Send Message</button>
+                
+            </form>
+        </section>
+        <footer>
+            <p>&copy; 2025 Horizon Travel. All rights reserved.</p>
+        </footer>
+    </body>
+</html>
+    

@@ -1,0 +1,53 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="sign-up-container">
+        <!-- Back Arrow Inside the Form -->
+        <div class="back-arrow-container">
+            <a href="{{url_for('home')}}" class="back-arrow">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+        </div>
+            <div class="create-account-form">
+                
+                {% if success %}
+                <p style="color: green;">{{ success }}</p>
+                {% endif %}
+
+                {% if error %}
+                <p style="color: red;">{{ error }}</p>
+                {% endif %}
+
+                <p>New to Horizon Travel?</p>
+                <h2>Create Account</h2>
+                <form action="{{ url_for('signup') }}" method="POST">
+                    <div class="input-group">
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" id="password" name="password" placeholder="Create your password" required>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                    </div>
+
+                    <div class="input-group">
+                        <button type="submit">Sign Up</button>
+                    </div>
+                </form>
+            </div>
+    </div>
+</body>
+</html>

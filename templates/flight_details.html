@@ -1,0 +1,73 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flight Details</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/BPS.css') }}">
+</head>
+<body>
+
+  <div class="ticket">
+    <div class="glass-wrapper">
+      <h2 class="flight-details-title">Flight Details</h2>
+
+      {% if flight %}
+        <div class="flight-details">
+          <!-- Flight details rows -->
+          <div class="flight-details-row">
+            <span class="flight-label">Departure:</span>
+            <span class="flight-colon">:</span>
+            <span class="flight-value">{{ flight.origin }}</span>
+          </div>
+          <div class="flight-details-row">
+            <span class="flight-label">Destination:</span>
+            <span class="flight-colon">:</span>
+            <span class="flight-value">{{ flight.destination }}</span>
+          </div>
+          <div class="flight-details-row">
+            <span class="flight-label">Departure Time:</span>
+            <span class="flight-colon">:</span>
+            <span class="flight-value">{{ flight.departure_time }}</span>
+          </div>
+          <div class="flight-details-row">
+            <span class="flight-label">Arrival Time:</span>
+            <span class="flight-colon">:</span>
+            <span class="flight-value">{{ flight.arrival_time }}</span>
+          </div>
+          <div class="flight-details-row">
+            <span class="flight-label">Airline:</span>
+            <span class="flight-colon">:</span>
+            <span class="flight-value">{{ flight.airline }}</span>
+          </div>
+          <div class="flight-details-row">
+            <span class="flight-label">Fare:</span>
+            <span class="flight-colon">:</span>
+            <span class="flight-value">£{{ flight.price }}</span>
+          </div>
+
+          <!-- Booking button -->
+          <form id="bookingForm" action="{{ url_for('booking_details') }}" method="POST">
+            <input type="hidden" name="from_city" value="{{ flight.origin }}">
+            <input type="hidden" name="to_city" value="{{ flight.destination }}">
+            <input type="hidden" name="departure" value="{{ flight.departure_time }}">
+            <input type="hidden" name="arrival" value="{{ flight.arrival_time }}">
+            <input type="hidden" name="fare" value="{{ flight.price }}">
+            <input type="hidden" name="journey_id" value="{{ flight.journey_id }}">
+            <button type="submit" class="pay-btn">Book Now</button>
+          </form>
+        </div>
+      {% else %}
+        <p>Flight not found.</p>
+      {% endif %}
+
+      <a href="{{ url_for('home') }}" class="home-link">Back to Home</a>
+    </div>
+  </div>
+
+</body>
+</html>

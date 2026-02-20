@@ -1,0 +1,425 @@
+/* StudentName=Nang Phwe Hleng Hun */
+/* StudentID=24043841 */
+
+
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(100%);
+}
+
+/* Hero Content Container */
+.hero-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Nav bar in top right */
+nav {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #9b6d39;
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #f39c12;
+}
+
+/* Centered Heading */
+.hero-content h2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #9b6d39;
+  font-size: 2.5em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    top: 20px;
+    right: 20px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .hero-content h2 {
+    font-size: 2em;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h2 {
+    font-size: 1.5em;
+  }
+
+  nav ul li a {
+    font-size: 16px;
+  }
+}
+
+
+
+
+
+
+
+/* General styles */
+
+h1 {
+  font-size: 3rem; /* Makes it large */
+  font-weight: bold;
+  margin-top: 20px; /* Add spacing if needed */
+  margin-bottom: 20px; /* Spacing below */
+  text-align: center;
+}
+
+h2,
+h1 {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  color: #333; /* Horizon Travel blue */
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+a {
+  color: #00aaff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Section Styling */
+/* About Section - Container */
+.about {
+  max-width: 1200px; /* Ensures the container doesn't get too wide */
+  margin: 0 auto; /* Centers the container */
+  padding: 20px; /* Adds some padding */
+}
+
+.about p {
+  text-align: justify;
+}
+
+/* Divider Styling */
+hr.divider {
+  border: none; /* Removes any default border */
+  border-top: 2px solid #ccc; /* Creates a solid line at the top with light gray color */
+  margin-top: 50px; /* Adds 50px space above the divider */
+  margin-bottom: 50px; /* Adds 50px space below the divider */
+}
+
+/* Grid layout for the three sections */
+.about-grid {
+  display: flex;
+  flex-direction: column; /* Stack the three sections vertically */
+  gap: 20px; /* Space between each section */
+  margin-top: 20px;
+}
+
+/* Style for each section within the grid */
+.about-box {
+  display: flex;
+  flex-direction: row; /* Image on the left, text on the right */
+  align-items: center; /* Vertically align content (image and text) */
+  justify-content: space-between; /* Space between image and text */
+  padding: 20px;
+  border: 1px solid #00aaff; /* Blue border */
+  border-radius: 10px;
+  background: #fefefe;
+  margin-bottom: 20px;
+}
+
+/* Image styling */
+.about-box img {
+  width: 100%; /* Image takes up the full width of the section */
+  height: auto; /* Maintains aspect ratio */
+  border-radius: 10px; /* Optional: Adds space between the image and content */
+  margin-right: 20px; /* Adds space between the image and text */
+  max-width: 40%; /* Keeps the image from becoming too large */
+}
+
+/* Caption style (h3) */
+h3 {
+  font-size: larger;
+  font-weight: bold;
+  color: #004d80; /* Horizon Travel blue */
+  margin-bottom: 10px;
+  text-align: left; /* Align left by default (you can change this to 'center' or 'right') */
+}
+
+/* Text content styling */
+.about-box .text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Ensures text is vertically centered */
+  max-width: 55%; /* Ensures the text doesn't get too wide */
+  align-items: flex-start; /* Align the text to the left */
+}
+
+/* Make the second section flip image and text positions */
+.about-box:nth-child(even) {
+  flex-direction: row-reverse; /* Image on the right and text on the left */
+}
+
+/* Media query for smaller screens */
+@media (max-width: 768px) {
+  .about-box {
+    flex-direction: column; /* Stacks image and content vertically on small screens */
+    align-items: center; /* Centers content and image */
+  }
+
+  .about-box img {
+    max-width: 100%; /* Ensures the image is full-width for smaller screens */
+    margin-right: 0; /* Removes margin between image and content on small screens */
+  }
+}
+
+/* Heading Styling */
+
+.important-notice {
+  background: #ffefef; /* Light red background color */
+  padding: 20px;
+  border: 1px solid #ffa1a1;
+  border-radius: 5px;
+}
+
+.important-notice h2 {
+  color: #801a00; /* Same color as 'Contact Us' for consistency */
+  font-size: 1.6rem; /* Slightly larger for emphasis */
+  margin-bottom: 15px;
+  text-align: left; /* Align with other sections */
+}
+
+/* Paragraph Styling */
+.important-notice p {
+  line-height: 1.6; /* Comfortable line height */
+  margin-bottom: 15px;
+}
+
+/* List Styling */
+.important-notice ul {
+  padding-left: 20px; /* Standard padding for bullet points */
+  margin-bottom: 15px;
+}
+
+.important-notice li {
+  margin-bottom: 10px; /* Space between each list item */
+}
+
+.important-notice code {
+  background-color: #ececec; /* Light gray for contrast */
+  color: #333; /* Standard text color */
+  padding: 2px 4px;
+  border-radius: 4px; /* Soft edges */
+  font-family: "Courier New", Courier, monospace; /* Code font */
+  font-size: 0.95rem;
+}
+
+.important-notice a {
+  color: #004d80; /* Same color as headings */
+  text-decoration: underline;
+}
+
+.important-notice a:hover {
+  color: #0066cc; /* Lighter blue on hover */
+}
+
+/* Styling for Send Us a Message Section */
+.send-message {
+  background: url("static/images/t5.avif") no-repeat center center;
+  background-size: cover;
+  padding: 50px 20px;
+  color: #fff;
+  margin: 0; /* Remove margin */
+  max-width: 100%;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.send-message p {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Adjust form heading to stand out */
+.send-message .form-heading {
+  text-align: center;
+  font-size: 2rem;
+  color: #fff; /* Ensure readability over the background image */
+  margin-bottom: 30px; /* Space between heading and form */
+}
+
+/* Form fields inside the background */
+.message-form {
+  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white background */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.message-form label {
+  color: #333; /* Dark text for contrast inside the form */
+  font-weight: bold;
+}
+
+.message-form input,
+.message-form textarea {
+  margin-bottom: 15px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.message-form button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #004d80;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.message-form button:hover {
+  background-color: #00aaff;
+  transform: translateY(-3px);
+}
+
+/* Form Styling */
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #00aaff;
+  border-radius: 12px;
+  background: #f9f9f9;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+form input,
+form textarea {
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  transition: border-color 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #00aaff; /* Light blue border on focus */
+  outline: none;
+  box-shadow: 0 0 5px #00aaff; /* Soft glow effect */
+}
+
+form textarea {
+  resize: none; /* Prevent resizing for consistent styling */
+  height: 120px;
+}
+
+form button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #004d80;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+form button:hover {
+  background-color: #00aaff; /* Lighter blue on hover */
+  transform: translateY(-3px); /* Subtle lift effect */
+}
+
+/* Footer Styling */
+footer {
+  text-align: center;
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #004d80;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr; /* Stack grid items on small screens */
+  }
+  form {
+    width: 90%;
+    padding: 20px;
+  }
+}

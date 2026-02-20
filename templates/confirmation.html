@@ -1,0 +1,51 @@
+<!-- StudentName=Nang Phwe Hleng Hun -->
+<!-- StudentID=24043841 -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/BPS.css') }}">
+</head>
+<body>
+    <div class="ticket">
+        <div class="glass-wrapper">
+            <h2 class="flight-details-title" style="text-align:center;">Booking Confirmation</h2>
+
+            <p style="text-align:center;">Thank you for your booking <strong>{{ name }}</strong>!</p>
+            <p style="text-align:center;">Your flight from <strong>{{ from_city }}</strong> to <strong>{{ to_city }}</strong> has been <br>successfully booked.</p>
+            
+            <div class="flight-details-row">
+                <div class="flight-label"><strong>Departure:</strong></div>
+                <div class="flight-colon">:</div>
+                <div class="flight-value">{{ departure }}</div>
+            </div>
+            <div class="flight-details-row">
+                <div class="flight-label"><strong>Arrival:</strong></div>
+                <div class="flight-colon">:</div>
+                <div class="flight-value">{{ arrival }}</div>
+            </div>
+            <div class="flight-details-row">
+                <div class="flight-label"><strong>Price:</strong></div>
+                <div class="flight-colon">:</div>
+                <div class="flight-value">{{ fare }}</div>
+            </div>
+
+                <input type="hidden" name="name" value="{{ name }}">
+                <input type="hidden" name="from_city" value="{{ from_city }}">
+                <input type="hidden" name="to_city" value="{{ to_city }}">
+                <input type="hidden" name="departure" value="{{ departure }}">
+                <input type="hidden" name="arrival" value="{{ arrival }}">
+                <input type="hidden" name="fare" value="{{ fare }}">
+     
+            
+            
+
+            <p style="text-align:center;">We will send a confirmation email with your booking details.</p>
+            <a href="{{ url_for('home') }}" class="home-link">Go to Home Page</a>
+        </div>
+    </div>
+</body>
+</html>
