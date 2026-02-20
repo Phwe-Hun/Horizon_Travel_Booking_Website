@@ -8,12 +8,14 @@ This project allows users to register, search for flights, make bookings, and vi
 ## Features
 
 ### User Functionality
+
 - Register and log in
 - Search for available flights by date, destination, and class
 - Book flights and view booking history
 - Form validation and error handling
 
 ### Admin Functionality
+
 - Manage users, bookings, and fares
 - Update journey details
 - Generate reports and monitor bookings
@@ -21,24 +23,24 @@ This project allows users to register, search for flights, make bookings, and vi
 ---
 
 ## Technologies Used
-- **Backend:** Python, Flask  
-- **Frontend:** HTML, CSS  
-- **Database:** MySQL  
-- **Version Control:** Git  
+
+- **Backend:** Python, Flask
+- **Frontend:** HTML, CSS
+- **Database:** MySQL
+- **Version Control:** Git
 
 ---
 
 ## Project Structure
-Horizon_Travel_Booking_Website/
-├── app.py # Main Flask application
-├── db_config.py # Database connection settings
-├── templates/ # HTML templates
-├── static/ # CSS, images, assets
-├── horizon_travel.sql # Database schema & sample data
-├── erd_diagram.png # Database ERD diagram
-└── README.md # Project overview
 
-
+Horizon_Travel_Booking_Website/<br>
+├── app.py # Main Flask application<br>
+├── db_config.py # Database connection settings<br>
+├── templates/ # HTML templates<br>
+├── static/ # CSS, images, assets<br>
+├── horizon_travel.sql # Database schema & sample data<br>
+├── erd_diagram.png # Database ERD diagram<br>
+└── README.md # Project overview<br>
 
 ---
 
@@ -47,7 +49,8 @@ Horizon_Travel_Booking_Website/
 1. **Import the database:**  
    Import `horizon_travel.sql` into your MySQL server.
 
-2. **Activate virtual environment (optional but recommended):**  
+2. **Activate virtual environment (optional but recommended):**
+
 ```bash
 # Windows PowerShell
 .\venv\Scripts\Activate.ps1
@@ -61,7 +64,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 python app.py
-
+```
 
 ## Learning Outcomes / Skills Gained
 
