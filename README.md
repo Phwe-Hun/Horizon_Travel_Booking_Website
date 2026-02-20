@@ -34,13 +34,13 @@ This project allows users to register, search for flights, make bookings, and vi
 ## Project Structure
 
 Horizon_Travel_Booking_Website/<br>
-├── app.py # Main Flask application<br>
-├── db_config.py # Database connection settings<br>
-├── templates/ # HTML templates<br>
-├── static/ # CSS, images, assets<br>
-├── horizon_travel.sql # Database schema & sample data<br>
-├── erd_diagram.png # Database ERD diagram<br>
-└── README.md # Project overview<br>
+├── app.py                  # Main Flask application<br>
+├── db_config.py            # Database connection settings<br>
+├── templates/              # HTML templates<br>
+├── static/                 # CSS, images, assets<br>
+├── horizon_travel.sql      # Database schema & sample data<br>
+├── erd_diagram.png         # Database ERD diagram<br>
+└── README.md               # Project overview<br>
 
 ---
 
